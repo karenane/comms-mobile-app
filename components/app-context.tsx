@@ -5,6 +5,7 @@ import type { Role } from "@/lib/data"
 
 export type Phase = "splash" | "onboarding" | "app"
 export type TabKey = "home" | "stories" | "projects" | "investors" | "profile"
+export type Theme = "light" | "dark"
 
 interface AppState {
   phase: Phase
@@ -15,8 +16,9 @@ interface AppState {
   setName: (n: string) => void
   tab: TabKey
   setTab: (t: TabKey) => void
-  dark: boolean
-  toggleDark: () => void
+  theme: Theme
+  toggleTheme: () => void
+  reset: () => void
 }
 
 const AppContext = createContext<AppState | null>(null)
@@ -26,21 +28,34 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role>("creator")
   const [name, setName] = useState<string>("Tunde")
   const [tab, setTab] = useState<TabKey>("home")
-  const [dark, setDark] = useState(false)
+  const [theme, setTheme] = useState<Theme>("light")
 
-  function toggleDark() {
-    setDark((d) => {
-      const next = !d
-      if (typeof document !== "undefined") {
-        document.documentElement.classList.toggle("dark", next)
-      }
+  function applyTheme(next: Theme) {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("dark", next === "dark")
+    }
+  }
+
+  function toggleTheme() {
+    setTheme((t) => {
+      const next: Theme = t === "dark" ? "light" : "dark"
+      applyTheme(next)
       return next
     })
   }
 
+  function reset() {
+    applyTheme("light")
+    setTheme("light")
+    setRole("creator")
+    setName("Tunde")
+    setTab("home")
+    setPhase("splash")
+  }
+
   return (
     <AppContext.Provider
-      value={{ phase, setPhase, role, setRole, name, setName, tab, setTab, dark, toggleDark }}
+      value={{ phase, setPhase, role, setRole, name, setName, tab, setTab, theme, toggleTheme, reset }}
     >
       {children}
     </AppContext.Provider>
