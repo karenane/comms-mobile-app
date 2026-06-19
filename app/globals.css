@@ -2,11 +2,75 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-Regular-hI7WMkW9CzyrMvfwOQd7PYkXCOEU6F.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-RegularItalic-hoPuvno2CZOqp7eWOusP68AjMNxkzN.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-Medium-dbyjNl2P7SxsjgOhdnM7wAKi28d7QY.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-MediumItalic-Tp8Lq06Xop8qVsW2jiy3CL6JPYvnXp.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-Bold-sLeaizDp5f91xPAAqC5shrAa1AE0Ng.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-BoldItalic-oZ4QY65g2DKMjyZpqRpYHOgpbyncFV.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-Extrabold-scqlnMF59RtdIpoLNQLnmepSml26d7.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'National2';
+  src: url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/National2-ExtraboldItalic-cHv90eiPyfRIhtsowwhV3RAWHbKin4.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-poppins), var(--font-sans);
-  --font-sans: var(--font-inter), 'Inter Fallback';
+  --font-heading: 'National2', system-ui, sans-serif;
+  --font-sans: 'National2', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
