@@ -9,6 +9,9 @@ import { CommsLogo } from "@/components/comms-logo"
 import { useApp } from "@/components/app-context"
 import { roleMeta, type Role } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { FilmmakerSplash } from "@/components/splash/filmmaker-splash"
+import { WriterSplash } from "@/components/splash/writer-splash"
+import { InvestorSplash } from "@/components/splash/investor-splash"
 
 const roleOptions: { role: Role; icon: typeof Clapperboard; accent: string }[] = [
   { role: "creator", icon: Clapperboard, accent: "text-primary" },
@@ -33,13 +36,13 @@ const slides = [
 
 export function Onboarding() {
   const { setPhase, role, setRole, name, setName } = useApp()
-  const [stage, setStage] = useState<"role" | "form" | "carousel">("role")
+  const [stage, setStage] = useState<"role" | "splash" | "form" | "carousel">("role")
   const [slide, setSlide] = useState(0)
   const [localName, setLocalName] = useState("")
 
   function pickRole(r: Role) {
     setRole(r)
-    setStage("form")
+    setStage("splash")
   }
 
   function submitForm() {
@@ -87,6 +90,26 @@ export function Onboarding() {
                 )
               })}
             </div>
+          </div>
+        )}
+
+        {stage === "splash" && (
+          <div className="fixed inset-0 z-50 overflow-y-auto">
+            {role === "creator" && (
+              <FilmmakerSplash />
+            )}
+            {role === "writer" && (
+              <WriterSplash />
+            )}
+            {role === "investor" && (
+              <InvestorSplash />
+            )}
+            <button
+              onClick={() => setStage("form")}
+              className="fixed bottom-8 left-6 right-6 max-w-md mx-auto text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
+              Skip this
+            </button>
           </div>
         )}
 

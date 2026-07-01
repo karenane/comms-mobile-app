@@ -2,6 +2,7 @@
 
 import { useApp } from "@/components/app-context"
 import { SplashScreen } from "@/components/splash-screen"
+import { PlatformSplash } from "@/components/splash/platform-splash"
 import { Onboarding } from "@/components/onboarding"
 import { BottomNav } from "@/components/bottom-nav"
 import { HomeTab } from "@/components/tabs/home-tab"
@@ -20,6 +21,8 @@ export function AppShell() {
       <div className="relative flex min-h-dvh w-full max-w-md flex-col overflow-hidden bg-background shadow-2xl sm:my-0">
         {phase === "splash" ? (
           <SplashScreen />
+        ) : phase === "role-splash" ? (
+          <PlatformSplash />
         ) : phase === "onboarding" ? (
           <Onboarding />
         ) : (
