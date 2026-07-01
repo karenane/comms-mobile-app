@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react"
 import type { Role } from "@/lib/data"
 
-export type Phase = "splash" | "onboarding" | "app"
+export type Phase = "splash" | "role-splash" | "onboarding" | "app"
 export type TabKey = "home" | "stories" | "projects" | "investors" | "profile"
 export type Theme = "light" | "dark"
 

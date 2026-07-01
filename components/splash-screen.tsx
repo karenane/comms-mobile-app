@@ -11,7 +11,7 @@ export function SplashScreen() {
   useEffect(() => {
     const t1 = setTimeout(() => setStep(1), 500)
     const t2 = setTimeout(() => setStep(2), 1300)
-    const t3 = setTimeout(() => setPhase("onboarding"), 2800)
+    const t3 = setTimeout(() => setPhase("role-splash"), 2800)
     return () => {
       clearTimeout(t1)
       clearTimeout(t2)
